@@ -1,0 +1,245 @@
+{
+  "info": {
+    "name": "RESTful Books Service",
+    "description": "Колекція API запитів для тестування RESTful сервісу управління книгами",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CRUD Operations",
+      "item": [
+        {
+          "name": "Get All Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books"]
+            },
+            "description": "Отримати всі книги з бази даних"
+          }
+        },
+        {
+          "name": "Get Book by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "ID книги"
+                }
+              ]
+            },
+            "description": "Отримати книгу за ID"
+          }
+        },
+        {
+          "name": "Create Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Тіні забутих предків\",\n  \"author\": \"Михайло Коцюбинський\",\n  \"year\": 1911,\n  \"genre\": \"Повість\",\n  \"pages\": 96,\n  \"rating\": 4.8\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books"]
+            },
+            "description": "Створити нову книгу"
+          }
+        },
+        {
+          "name": "Update Book",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Тіні забутих предків\",\n  \"author\": \"Михайло Коцюбинський\",\n  \"year\": 1911,\n  \"genre\": \"Повість\",\n  \"pages\": 96,\n  \"rating\": 5.0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "ID книги"
+                }
+              ]
+            },
+            "description": "Оновити існуючу книгу"
+          }
+        },
+        {
+          "name": "Delete Book",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "ID книги"
+                }
+              ]
+            },
+            "description": "Видалити книгу"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business Logic",
+      "item": [
+        {
+          "name": "Search Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/search/query?query=Тіні",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", "search", "query"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "Тіні",
+                  "description": "Пошуковий запит"
+                }
+              ]
+            },
+            "description": "Пошук книг за назвою або автором"
+          }
+        },
+        {
+          "name": "Get Books by Author",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/author/:author",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", "author", ":author"],
+              "variable": [
+                {
+                  "key": "author",
+                  "value": "Коцюбинський",
+                  "description": "Ім'я автора"
+                }
+              ]
+            },
+            "description": "Отримати всі книги конкретного автора"
+          }
+        },
+        {
+          "name": "Get Books by Year",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/year/:year",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", "year", ":year"],
+              "variable": [
+                {
+                  "key": "year",
+                  "value": "1911",
+                  "description": "Рік видання"
+                }
+              ]
+            },
+            "description": "Отримати книги за роком видання"
+          }
+        },
+        {
+          "name": "Update Book Rating",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id/rating",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", ":id", "rating"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "ID книги"
+                }
+              ]
+            },
+            "description": "Оновити рейтинг книги"
+          }
+        },
+        {
+          "name": "Get Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/statistics/all",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", "statistics", "all"]
+            },
+            "description": "Отримати статистику по всіх книгах"
+          }
+        }
+      ]
+    }
+  ]
+}
