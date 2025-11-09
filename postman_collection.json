@@ -238,6 +238,59 @@
             },
             "description": "Отримати статистику по всіх книгах"
           }
+        },
+        {
+          "name": "Borrow Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"borrowerName\": \"Іван Петренко\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id/borrow",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", ":id", "borrow"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "ID книги"
+                }
+              ]
+            },
+            "description": "Позичити книгу"
+          }
+        },
+        {
+          "name": "Return Book",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/books/:id/return",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "books", ":id", "return"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "ID книги"
+                }
+              ]
+            },
+            "description": "Повернути книгу"
+          }
         }
       ]
     }

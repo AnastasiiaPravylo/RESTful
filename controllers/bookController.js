@@ -171,6 +171,45 @@ class BookController {
       });
     }
   }
+
+  async borrowBook(req, res) {
+    try {
+      const { borrowerName } = req.body;
+      if (!borrowerName) {
+        return res.status(400).json({
+          success: false,
+          message: 'Ім\'я позичальника є обов\'язковим'
+        });
+      }
+      const book = await bookDAO.borrowBook(req.params.id, borrowerName);
+      res.json({
+        success: true,
+        message: 'Книгу успішно позичено',
+        data: book
+      });
+    } catch (error) {
+      res.status(400).json({
+        success: false,
+        message: error.message
+      });
+    }
+  }
+
+  async returnBook(req, res) {
+    try {
+      const book = await bookDAO.returnBook(req.params.id);
+      res.json({
+        success: true,
+        message: 'Книгу успішно повернено',
+        data: book
+      });
+    } catch (error) {
+      res.status(400).json({
+        success: false,
+        message: error.message
+      });
+    }
+  }
 }
 
 module.exports = new BookController();

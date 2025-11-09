@@ -7,6 +7,8 @@ router.get('/author/:author', bookController.getBooksByAuthor.bind(bookControlle
 router.get('/year/:year', bookController.getBooksByYear.bind(bookController));
 router.get('/statistics/all', bookController.getStatistics.bind(bookController));
 router.patch('/:id/rating', bookController.updateBookRating.bind(bookController));
+router.post('/:id/borrow', bookController.borrowBook.bind(bookController));
+router.post('/:id/return', bookController.returnBook.bind(bookController));
 
 router.get('/', bookController.getAllBooks.bind(bookController));
 router.get('/:id', bookController.getBookById.bind(bookController));

@@ -148,6 +148,48 @@ class BookDAO {
       throw new Error(`Помилка отримання статистики: ${error.message}`);
     }
   }
+
+  async borrowBook(id, borrowerName) {
+    try {
+      const book = await Book.findById(id);
+      if (!book) {
+        throw new Error('Книгу не знайдено');
+      }
+      if (book.isBorrowed) {
+        throw new Error('Книга вже позичена');
+      }
+      
+      book.isBorrowed = true;
+      book.borrowedBy = borrowerName;
+      book.borrowedDate = new Date();
+      book.updatedAt = Date.now();
+      
+      return await book.save();
+    } catch (error) {
+      throw new Error(`Помилка позичання книги: ${error.message}`);
+    }
+  }
+
+  async returnBook(id) {
+    try {
+      const book = await Book.findById(id);
+      if (!book) {
+        throw new Error('Книгу не знайдено');
+      }
+      if (!book.isBorrowed) {
+        throw new Error('Книга не була позичена');
+      }
+      
+      book.isBorrowed = false;
+      book.borrowedBy = null;
+      book.borrowedDate = null;
+      book.updatedAt = Date.now();
+      
+      return await book.save();
+    } catch (error) {
+      throw new Error(`Помилка повернення книги: ${error.message}`);
+    }
+  }
 }
 
 module.exports = new BookDAO();

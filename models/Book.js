@@ -33,6 +33,18 @@ const bookSchema = new mongoose.Schema({
     min: 0,
     max: 5
   },
+  isBorrowed: {
+    type: Boolean,
+    default: false
+  },
+  borrowedBy: {
+    type: String,
+    default: null
+  },
+  borrowedDate: {
+    type: Date,
+    default: null
+  },
   createdAt: {
     type: Date,
     default: Date.now
